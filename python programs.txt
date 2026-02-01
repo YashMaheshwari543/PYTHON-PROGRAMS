@@ -1,0 +1,612 @@
+,#### ///////////////////////////\\\\\\\\ /////////////////////////////////////// ####
+BINART SEARCH
+a=[1,2,3,4,5,6,7]
+def binarysearch(a,key):
+    i=0
+    j=len(a)-1
+    flag=0
+    while(i<=j):
+        mid=(i+j)//2
+        if(a[mid]==key):
+            flag=1
+            print("The element found at position",mid+1)
+            break
+        elif(a[mid]>key):
+            j=mid-1
+        else:
+            i=mid+1
+    if(flag==0):
+        print("The element not found")
+a=[]
+size=int(input("Enter size of the list:"))
+for i in range(size):
+    val=int(input("Enter values in the list:"))
+    a.append(val)
+key=int(input("Enter element to find in the list:"))
+binarysearch(a,key)
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+###frist and last occurrence of the element and total count of the element#####
+[2,4,6,8,8,11,13,17]
+def firstoccurance(arr,key):
+    i=0
+    j=len(arr)-1
+    first=-1
+    while(i<=j):
+        mid=(i+j)//2
+        if(arr[mid]==key):
+            first=mid
+            j=mid-1
+            
+        elif(arr[mid]<key):
+            i=mid+1
+            
+        else:    
+            j=mid-1
+            
+    return first   
+    
+def lastoccurance(arr,key):
+    i=0
+    j=len(arr)-1
+    last=-1
+    while(i<=j):
+        mid=(i+j)//2
+        if(arr[mid]==key):
+            last=mid
+            i=mid+1
+        elif(arr[mid]>key):
+            j=mid-1
+        else:
+            i=mid+1
+    return last     
+
+
+def totalcount(arr,key):
+    first=firstoccurance(arr,key)
+    if(first==-1):
+        return 0
+        
+        
+    last=lastoccurance(arr,key)
+    return last-first+1
+arr=[2,4,6,8,8,11,13]
+key=int(input("Enter the number to find the first and last occurance"))
+print("first occurance",firstoccurance(arr,key))
+print("last occurance",lastoccurance(arr,key))
+print("total count",totalcount(arr,key))
+
+
+/////////////////////////////////exception handling/////////////////////////////////////////////
+
+try:
+    a=10
+    b=0
+    result=a/b
+    print(result)
+except Exception as e:
+    print(e)
+////////////////////////////////////////////////////////////////////////////////////////////
+LARGEST ELEMENT IN AN ARRAY
+arr=[1,2,3,4,5,6,7]
+n=len(arr)
+max=arr[0]
+for i in range(1,n):
+    if(arr[i]>max):
+        max=arr[i]
+print(max)     
+//////////////////////////////////////////////////////////////////////////////////////////////
+2ND LARGEST ELEMENT IN AN ARRAY
+    arr=[1,2,3,4,5,6,8,7]
+n=len(arr)
+large=float('-inf')
+slarge=float('-inf')
+for i in range(0,n):
+    if(arr[i]>large):
+        slarge=large
+        large=arr[i]
+    elif(arr[i]!=large and arr[i]>slarge):
+        slarge=arr[i]
+print(slarge)       
+]
+print(slarge)        
+/////////////////////////////////////////////////////////////////////////////////////////
+2ND SMALLEST NUMBER 
+arr=[2,3,4,3,8,2,1]
+n=len(arr)
+small=float('inf')
+ssmall=float('inf')
+for i in range(0,n):
+    if(arr[i]<small):
+        ssmall=small
+        small=arr[i]
+    elif(arr[i]!=small and arr[i]<small):
+        ssmall=arr[i]
+print(ssmall)       
+//////////////////////////////////////////////////////////////////////////////////////////////
+arr=[1,2,3,4,5,8,7].              |.    
+n=len(arr).                       |
+for i in range(1,n):              |
+    if(arr[i-1]>arr[i]):          |
+        print("not sorted ").     |
+        break.                    |
+else:                             |
+    print("sorted").     
+
+/////////////////////////////////////////////////////////////////
+is_sorted=True
+for i in range(1,n):
+    if(arr[i-1]>arr[i]):
+        is_sorted=False
+        break
+if is_sorted:
+    print("sorted")
+else:
+    print("not sorted")     
+/////////////////////////////////////////////////////////////////  
+REVERSE AN ARRAY  |
+arr=[1,2,3,4,4,5,6]
+i=0
+j=len(arr)-1
+while(i<=j):
+    temp=arr[i]
+    arr[i]=arr[j]
+    arr[j]=temp
+    i=i+1
+    j=j-1
+for i in range(0,len(arr)):
+    print(arr[i],end=" ")
+////////////////////////////////////////////////////////////////\\\\\\\\\\\\\\\\\\\\\\\\\\
+REMOVE DUPLICATES FROM THE ARRAY
+arr=[0,0,0,1,1,1,2,2,2,3,3,3]
+n=len(arr)
+i=0
+for j in range(1,n):
+    if(arr[j]!=arr[i]):
+        i=i+1
+        arr[i]=arr[j]
+for i in range(0,i+1):
+    print(arr[i],end=' ')
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+LEFT ROTATE AN ARRAY
+class solution:
+    def reverse(self,arr,start,end):
+        while(start<=end):
+            arr[start],arr[end]=arr[end],arr[start]
+            start=start+1
+            end=end-1
+            
+    def leftrotate(self,arr,k):
+        n=len(arr)
+        if(n==0 or k==0):
+            return arr
+        
+        k=k%n
+        
+        self.reverse(arr,0,k-1)
+        self.reverse(arr,k,n-1)
+        self.reverse(arr,0,n-1)
+        return arr
+        
+sol=solution()
+arr=[1,2,3,4,5,6,7]
+k=2
+result=sol.leftrotate(arr,k)
+print("The array after left rotation:",result)
+    
+
+
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+LEFT OR RIGHT ROTATE AN ARRAY BY D PLACES
+class solution:
+    def reverse(self,arr,start,end):
+        while(start<=end):
+            arr[start],arr[end]=arr[end],arr[start]
+            start=start+1
+            end=end-1
+    def rightrotate(self,arr,k):
+        n=len(arr)
+        if(n==0 or k==0):
+            return
+        
+        self.reverse(arr,0,n-1)
+        self.reverse(arr,0,k-1)
+        self.reverse(arr,k,n-1)
+        
+        return arr
+        
+sol=solution()
+arr=[1,2,3,4,5,6,7]
+k=2
+n=len(arr)
+result=sol.rightrotate(arr,k)
+print("The array after rightrotate",result)    
+    
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+MOVE ZEROS TO END
+arr=[0,1,0,3,2]
+n=len(arr)
+j=-1
+for i in range(0,n):
+    if(arr[i]==0):
+        j=i
+        break
+
+for i in range(j+1,len(arr)):
+    if(arr[i]!=0):
+        arr[j],arr[i]=arr[i],arr[j]
+        j=j+1
+print(arr)        
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+LINEAR SEARCH
+arr=[0,1,3,0,2]
+n=len(arr)
+key=int(input("Enter number:"))
+for i in range(0,n):
+    if(arr[i]==key):
+        print("The element found at position", i+1)
+        break
+else:
+    print("The element not found")
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+FIND THE MAXIMUM AND MINIMUM DIGIT IN A NUMBER
+n=int(input("Enter number:"))
+max_digit=0
+min_digit=9
+
+while(n>0):
+    d=n%10
+    
+    if (d>max_digit):
+        max_digit=d
+        
+    if(d<min_digit):
+        min_digit=d
+        
+    n=n//10    
+print("The largest number in the digit is:",max_digit) 
+print("The largest number in the digit is:",min_digit)  
+
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+UNION OF TWO SORTED ARRAYS/////
+class solution:
+    def findUnion(self,arr1,arr2,n,m):
+        i,j=0,0
+        
+        arr=[]
+        
+        
+        while(( i<n )  and (j<m)):
+            if (arr1[i]<arr2[j]):
+                if not arr or arr[-1]!=arr1[i]:
+                    arr.append(arr1[i])
+                i=i+1
+            
+            elif(arr2[j]<arr1[i]):
+                if not arr or arr[-1]!=arr2[j]:
+                    arr.append(arr2[j])
+                j=j+1
+                    
+            else:
+                if not arr or arr[-1]!=arr1[i]:
+                    arr.append(arr1[i])
+                    i=i+1
+                    j=j+1
+        while(i<n):
+            if not arr or arr[-1]!=arr1[i]:
+                arr.append(arr1[i])
+                i=i+1
+                
+                
+        while(j<m):
+            if not arr or arr[-1]!=arr2[j]:
+                arr.append(arr2[j])
+                j=j+1
+                
+        return arr  
+        
+arr1=[1,2,3,4,5,6,7,8]
+arr2=[2,3,4,4,5,11,12]
+n=len(arr1)
+m=len(arr2)
+
+sol=solution()
+result=sol.findUnion(arr1,arr2,n,m)
+print(result)                                    
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+MISSING NUMBER
+class solution:
+    def missingnumber(self,arr,N):
+        total_sum=(N*(N+1))//2
+        
+        actual_sum=sum(arr)
+        
+        return total_sum-actual_sum
+        
+        
+arr=[1,2,4,5]
+N=5
+sol=solution()
+result=sol.missingnumber(arr,N)
+print("the missing number is:",result)
+         
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+THE MAXIMUM CONSEQUTIVE ONE'S
+arr=[1,1,0,1,1,1]
+n=len(arr)
+count=0
+maxi=0
+for i in range(0,n):
+    if (arr[i]==1):
+        count=count+1
+    
+    else:
+        count=0
+        
+    
+    maxi=max(maxi,count)
+    
+print("the maximum number of times 1 appears is:",maxi)    
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+The number that appear One's
+arr=[4,1,2,1,2]
+n=len(arr)
+xorr=0
+for i in range(len(arr)):
+    xorr=xorr^arr[i]
+    
+    
+print(xorr)    
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+LENGTH OF THE LONGEST SUBARRAY(1
+arr=[1,2,3,1,1,1,4,2,3]
+n=len(arr)
+length=0
+key=int(input("Enter the sum value:"))
+for i in range(0,n):
+    for j in range(i,n):
+        sum=0
+        for k in range(i,j+1):
+            sum=sum+arr[k]
+            
+        if(sum==key):
+            length=max(length,j-i+1)
+print("The length of the longest subarray sum is:",length)  
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+LENGTH OF THE LONGEST SUBARRAY(2)
+arr=[1,2,3,1,1,1,4,2,3]
+n=len(arr)
+length=0
+k=int(input("Enter the sum value:"))
+for i in range(0,n):
+    sum=0
+    for j in range(i,n):
+        sum=sum+arr[j]
+        
+        if(sum==k):
+            length=max(length,j-i+1)       
+        
+print("The length of the longest subarray sum:",length)        
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+# length of the longest subarray(3)(positive and negative)
+arr=[1,2,3,1,1,1,4,2,3]
+k=3
+n=len(arr)
+sum=0
+maxlength=0
+presummap={}
+for i in range(0,n):
+    sum=sum+arr[i]
+    
+    if(sum==k):
+        maxlength=max(maxlength,i+1)
+        
+    rem=sum-k
+    
+    if rem in presummap:
+        length=i-presummap[rem]
+        maxlength=max(maxlength,length)
+        
+    if sum not in presummap:
+        presummap[sum]=i
+        
+print("The length of the longest subarray is",maxlength)        
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+LENGTH OF THE LONGEST SUBARRAY (PART 4)(POSITIVE AND ZEROS)\\\
+arr=[1,2,3,1,1,1,3,3]
+n=len(arr)
+left=0
+right=0
+sum=arr[0]
+length=0
+k=6
+while(right<n):
+    
+    
+    while(left<=right and sum>k):
+        sum=sum-arr[left]
+        left+=1
+    
+    if(sum==k):
+        length=max(length,right-left+1)
+        
+        
+        
+    right=right+1
+    if right<n:
+        sum=sum+arr[right]
+        
+print("The lenght of the longest subarray is:",length)      
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+TWO SUM PROBLEM.  BRUTE
+TE FORCE
+arr=[2,6,5,8,11]
+n=len(arr)
+target=14
+for i in range(n):
+    for j in range(i+1,n):
+        if(arr[i]+arr[j]==target):
+            print("Yes the sum of two element is equal to target")
+            print(f"The element found at the index are {i},{j}")
+
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+TWO SUM BY FUNCTION(2SUM) BRUTE FORCE
+class solution:
+    def two_sum_exists(self,arr,target):
+        n=len(arr)
+        for i in range(n):
+            for j in range(i+1,n):
+                if(arr[i]+arr[j]==target):
+                    return "YES"
+                    
+        return "NO"   
+        
+        
+    def two_sumindices(self,arr,target):
+         n=len(arr)
+         for i in range(n):
+              for j in range(i+1,n):
+                  if(arr[i]+arr[j]==target):
+                        return [i,j]
+         
+         return[-1,-1]            
+          
+        
+sol=solution()
+arr=[2,6,5,8,11]
+target=14
+print(sol.two_sum_exists(arr,target))
+print(sol.two_sumindices(arr,target))
+    
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+2 SUM PROBLEM BY [dictionary]
+
+class solution:
+    def two_sumexists(self,arr,target):
+        mp={}
+        for i,arr_ele in enumerate(arr):
+            complement=target-arr_ele
+            if complement in mp:
+                return "YES"
+            mp[arr_ele]=i  
+            
+            
+    def two_sum_indices(self,arr,target):
+        mp={}
+        for i,arr_ele in enumerate(arr):
+            complement=target-arr_ele
+            if complement in mp:
+                return [mp[complement],i]
+                
+            mp[arr_ele]=i    
+            
+        return[-1,-1]
+        
+sol=solution()
+arr=[2,6,5,8,11]
+target=11
+print(sol.two_sumexists(arr,target))
+print(sol.two_sum_indices(arr,target))
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+2 SUM PROBLEM (OPTIMAL APPROACH)
+
+
+
+class solution:
+    def two_sum_exists(self,arr,tar):
+        a=[]
+        for i in range(len(arr)):
+            a.append((arr[i],i))
+            
+        a.sort()
+        
+        l=0
+        r=len(a)-1
+        
+        
+        while(l<r):
+            s=a[l][0]+a[r][0]
+            if(s==tar):
+                return "YES"
+                
+            elif(s<tar):
+                l=l+1
+                
+            else:
+                r=r-1
+                
+        return "NO"  
+        
+        
+    def two_sum_indices(self,arr,tar):
+        a=[]
+        for i in range(len(arr)):
+            a.append((arr[i],i))
+        a.sort()
+        
+        l=0
+        r=len(a)-1
+        
+        while(l<r):
+            s=a[l][0]+a[r][0]
+            if(s==tar):
+                return [a[l][1],a[r][1]]
+                
+            elif s<tar:
+                l=l+1
+                
+            else:
+                r=r-1
+            
+        return [-1,-1]    
+        
+sol=solution()
+arr=[2,6,5,8,11]
+tar=14
+print(sol.two_sum_exists(arr,tar))
+print(sol.two_sum_indices(arr,tar))
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
+        
+    
+    
+
+             
+        
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
